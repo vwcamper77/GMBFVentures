@@ -371,3 +371,10 @@ form.enquiry input,form.enquiry select,form.enquiry textarea,.err-summary,.form-
  a{text-decoration:none}
  .grid,.split{gap:10pt}
 }
+/* Owner-approved article bodies from the private SMR workflow. */
+.article-body { max-width: 54rem; overflow-wrap: anywhere; }
+.article-body h1 { margin-block: 1rem; }
+.article-body h2, .article-body h3 { margin-block: 1.8rem 0.8rem; }
+.article-body p, .article-body ul, .article-body ol { margin-block: 1rem; }
+.article-body a { text-decoration: underline; }
+.article-body table { display: block; max-width: 100%; overflow-x: auto; }
