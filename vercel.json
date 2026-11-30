@@ -5,6 +5,9 @@
   "functions": {
     "api/enquiry.mjs": {
       "maxDuration": 10
+    },
+    "api/articles.mjs": {
+      "includeFiles": "{src/site/**,lib/article-static/**}"
     }
   },
   "headers": [
@@ -92,6 +95,20 @@
       "source": "/chateau-montfelix.html",
       "destination": "/about.html#chateau-mont-felix",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/insights.html",
+      "destination": "/api/articles?smrBlog=index"
+    },
+    {
+      "source": "/insights/:slug.html",
+      "destination": "/api/articles?smrBlog=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/articles?smrBlog=sitemap"
     }
   ]
 }

@@ -53,3 +53,9 @@ if (production) {
   await writeFile(new URL('robots.txt', output), 'User-agent: *\nAllow: /\nSitemap: https://www.gmbfventures.co.uk/sitemap.xml\n');
 }
 console.log('Built the qualitative public site in dist/.');
+
+if(process.env.VERCEL) {
+ const {mkdir,copyFile}=await import('node:fs/promises');
+ await mkdir('lib/article-static',{recursive:true});
+ for(const file of ['insights.html','sitemap.xml']) {await copyFile('dist/'+file,'lib/article-static/'+file);await rm('dist/'+file);}
+}
